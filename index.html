@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>nap dsp · 2분기 프로모션</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+:root {
+  --rose:      #E8577A;
+  --rose-deep: #C43060;
+  --rose-mid:  #F08098;
+  --rose-light:#F9C0CC;
+  --rose-pale: #FDF0F3;
+  --gold:      #C8973A;
+  --gold-light:#EDD080;
+  --gold-pale: #FDF5E0;
+  --cream:     #FFF8F5;
+  --white:     #FFFFFF;
+  --text:      #5A1E2A;
+  --text2:     #8B3A4A;
+  --text3:     #B06070;
+  --text4:     #D0A0A8;
+}
+
+/* ── BG ── */
+body {
+  font-family:'Noto Sans KR',sans-serif;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  background:
+    radial-gradient(ellipse 100% 50% at 50% 0%,   rgba(255,200,215,0.85) 0%, transparent 55%),
+    radial-gradient(ellipse 80%  60% at 0%   30%,  rgba(240,150,170,0.45) 0%, transparent 55%),
+    radial-gradient(ellipse 70%  50% at 100% 60%,  rgba(240,150,170,0.40) 0%, transparent 55%),
+    radial-gradient(ellipse 90%  40% at 50% 100%,  rgba(220,120,150,0.35) 0%, transparent 50%),
+    linear-gradient(170deg,
+      #FFEEF3 0%,
+      #FDDDE6 18%,
+      #F9C8D5 36%,
+      #F4B0C2 55%,
+      #EE98B0 72%,
+      #E8809E 88%,
+      #E07090 100%
+    );
+  background-attachment: fixed;
+  color: var(--text);
+}
+
+/* ── PETALS ── */
+.petal-field {
+  position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;
+}
+.p {
+  position:absolute; top:-20px;
+  border-radius:50% 30% 50% 30%;
+  animation:fall linear infinite; opacity:0;
+}
+@keyframes fall {
+  0%   { transform:translateY(0) translateX(0) rotate(0deg) scale(1); opacity:0; }
+  5%   { opacity:.8; }
+  85%  { opacity:.5; }
+  100% { transform:translateY(105vh) translateX(50px) rotate(540deg) scale(.8); opacity:0; }
+}
+
+/* ── NAV ── */
+nav {
+  position:sticky; top:0; z-index:200;
+  height:52px;
+  background:rgba(253,238,243,0.88);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(200,100,130,0.2);
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 clamp(18px,5vw,56px);
+}
+.nav-logo {
+  font-family:'Noto Serif KR',serif;
+  font-weight:700; font-size:17px; letter-spacing:-.3px; color:var(--text);
+}
+.nav-logo b { color:var(--rose-deep); font-family:'Plus Jakarta Sans',sans-serif; }
+.nav-chip {
+  font-size:11px; font-weight:700; letter-spacing:.5px;
+  color:var(--gold);
+  background:var(--gold-pale);
+  border:1px solid rgba(200,151,58,0.35);
+  border-radius:40px; padding:4px 14px;
+}
+
+/* ── PAGE ── */
+.page {
+  max-width:480px; margin:0 auto;
+  padding:0 16px 80px;
+  position:relative; z-index:1;
+}
+
+/* ── HEADER ── */
+.header-block {
+  padding:44px 0 28px; text-align:center;
+}
+.hb-kicker {
+  font-size:12px; font-weight:500; letter-spacing:1.5px;
+  color:var(--text2); margin-bottom:12px;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+}
+.hb-kicker::before, .hb-kicker::after {
+  content:''; width:28px; height:1px; background:var(--gold); opacity:.6;
+}
+
+.hb-title {
+  font-family:'Noto Serif KR',serif;
+  font-size:clamp(32px,8vw,46px); font-weight:900; line-height:1.08;
+  letter-spacing:-1px; color:var(--text);
+  margin-bottom:16px;
+  text-shadow: 0 2px 8px rgba(200,80,100,0.15);
+}
+.hb-title em { font-style:normal; color:var(--rose-deep); }
+
+.hb-date {
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:13px; font-weight:600; color:var(--text2);
+  background:rgba(255,255,255,0.7);
+  border:1.5px solid rgba(200,151,58,0.35);
+  border-radius:40px; padding:7px 18px;
+  box-shadow:0 2px 12px rgba(200,80,100,0.10);
+}
+.hb-date::before { content:'🌸'; font-size:12px; }
+
+/* ── GOLD FRAME SECTION ── */
+.ev-section {
+  margin-bottom:16px;
+  position:relative;
+}
+.ev-label {
+  display:flex; align-items:center; justify-content:center;
+  margin-bottom:10px;
+}
+.ev-label-text {
+  font-size:11px; font-weight:700; letter-spacing:.5px;
+  color:var(--gold);
+  background:linear-gradient(135deg, #FDF5E0, #FFF9EC, #FDF5E0);
+  border:1.5px solid rgba(200,151,58,0.5);
+  border-radius:40px; padding:5px 18px;
+  box-shadow:0 1px 6px rgba(200,151,58,0.15);
+}
+
+/* gold frame card */
+.ev-card {
+  background:rgba(255,255,255,0.72);
+  backdrop-filter:blur(16px);
+  border-radius:20px;
+  padding:24px 22px;
+  position:relative;
+  box-shadow:
+    0 4px 24px rgba(200,80,100,0.12),
+    0 0 0 1.5px rgba(200,151,58,0.35),
+    inset 0 1px 0 rgba(255,255,255,0.9);
+}
+
+/* corner ornament via pseudo */
+.ev-card::before {
+  content:'';
+  position:absolute; inset:0;
+  border-radius:20px;
+  background:
+    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(238,240,150,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 30% at 0% 100%, rgba(240,150,170,0.08) 0%, transparent 60%);
+  pointer-events:none;
+}
+
+.ev-title {
+  font-family:'Noto Serif KR',serif;
+  font-size:clamp(22px,5vw,30px); font-weight:900; color:var(--text);
+  line-height:1.2; margin-bottom:6px; letter-spacing:-.5px;
+}
+.ev-title b { color:var(--rose-deep); }
+.ev-title em { font-style:normal; color:var(--gold); }
+
+.ev-sub {
+  font-size:13px; font-weight:600; color:var(--text2); margin-bottom:14px;
+}
+
+.ev-list { list-style:none; }
+.ev-list li {
+  font-size:13px; color:var(--text2); line-height:1.65;
+  display:flex; gap:8px; padding:5px 0;
+  border-bottom:1px solid rgba(200,80,100,0.07);
+  font-weight:300;
+}
+.ev-list li:last-child { border-bottom:none; }
+.ev-list li::before {
+  content:'–'; color:var(--gold); flex-shrink:0; font-weight:400;
+}
+
+/* ── INCENTIVE ROW ── */
+.inc-row {
+  display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:4px;
+}
+.inc-item {}
+
+/* coin badge */
+.coin {
+  width:72px; height:72px; border-radius:50%;
+  margin:0 auto 10px;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  position:relative;
+}
+.coin-a {
+  background:linear-gradient(145deg, #F0D0C0, #E8B8A8, #D4A090, #C89080);
+  box-shadow:
+    0 4px 16px rgba(180,100,80,0.3),
+    inset 0 2px 4px rgba(255,255,255,0.4),
+    0 0 0 3px rgba(200,144,80,0.4);
+}
+.coin-b {
+  background:linear-gradient(145deg, #E8C0C8, #D8A0B0, #C88098, #B86080);
+  box-shadow:
+    0 4px 16px rgba(180,80,120,0.3),
+    inset 0 2px 4px rgba(255,255,255,0.35),
+    0 0 0 3px rgba(200,100,140,0.4);
+}
+.coin-pct {
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:22px; font-weight:900; letter-spacing:-1.5px; line-height:1;
+  color:#fff; text-shadow:0 1px 3px rgba(0,0,0,0.2);
+}
+.coin-lbl {
+  font-size:9px; font-weight:700; letter-spacing:.5px;
+  color:rgba(255,255,255,0.85); margin-top:1px;
+}
+
+.inc-name {
+  font-size:12px; font-weight:700; color:var(--text); text-align:center;
+  margin-bottom:8px; line-height:1.3;
+}
+.inc-desc {
+  font-size:11px; color:var(--text3); line-height:1.6; font-weight:300;
+}
+.inc-desc li {
+  list-style:none; display:flex; gap:6px; margin-bottom:3px;
+}
+.inc-desc li::before { content:'–'; color:var(--gold); flex-shrink:0; }
+
+/* ── EVENT PILLS (summary row) ── */
+.summary-pills {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:8px; margin-bottom:16px;
+}
+.sp {
+  background:rgba(255,255,255,0.65);
+  backdrop-filter:blur(12px);
+  border:1.5px solid rgba(200,151,58,0.3);
+  border-radius:14px; padding:12px 12px;
+  position:relative; overflow:hidden;
+  box-shadow:0 2px 10px rgba(200,80,100,0.08);
+}
+.sp::before { content:''; position:absolute; top:0; left:0; right:0; height:2.5px; }
+.sp-01::before { background:linear-gradient(90deg,var(--rose-light),#FFCCD5); }
+.sp-02a::before { background:linear-gradient(90deg,var(--gold),var(--gold-light)); }
+.sp-02b::before { background:linear-gradient(90deg,var(--rose-deep),var(--rose-mid)); }
+
+.sp-tag {
+  font-size:8px; font-weight:800; letter-spacing:1px; text-transform:uppercase;
+  color:var(--gold); margin-bottom:5px;
+}
+.sp-head {
+  font-size:12px; font-weight:800; color:var(--text);
+  line-height:1.2; margin-bottom:4px; letter-spacing:-.2px;
+}
+.sp-head b { color:var(--rose-deep); }
+.sp-body { font-size:10px; color:var(--text3); line-height:1.5; font-weight:300; word-break:keep-all; }
+
+/* ── CALCULATOR ── */
+.calc-card {
+  background:rgba(255,255,255,0.80);
+  backdrop-filter:blur(20px);
+  border-radius:22px;
+  box-shadow:
+    0 6px 32px rgba(200,80,100,0.14),
+    0 0 0 1.5px rgba(200,151,58,0.30),
+    inset 0 1px 0 rgba(255,255,255,0.95);
+  overflow:hidden;
+  margin-bottom:16px;
+}
+
+.cc-head {
+  padding:18px 22px 14px;
+  border-bottom:1px solid rgba(200,80,100,0.12);
+  background:linear-gradient(135deg,rgba(253,245,224,0.8),rgba(255,240,245,0.8));
+}
+.cc-head-title {
+  font-family:'Noto Serif KR',serif;
+  font-size:15px; font-weight:700; color:var(--text); letter-spacing:-.3px;
+}
+.cc-head-sub { font-size:11px; color:var(--text3); margin-top:2px; font-weight:300; }
+
+/* TYPE */
+.type-row {
+  display:grid; grid-template-columns:1fr 1fr;
+  border-bottom:1px solid rgba(200,80,100,0.10);
+}
+.type-btn {
+  padding:18px 16px; border:none; background:var(--white);
+  cursor:pointer; text-align:left; position:relative; transition:background .15s;
+}
+.type-btn:first-child { border-right:1px solid rgba(200,80,100,0.10); }
+.type-btn:hover { background:var(--rose-pale); }
+.type-btn.sel { background:rgba(253,245,224,0.6); }
+.type-btn::after {
+  content:''; position:absolute; bottom:0; left:0; right:0; height:3px;
+  background:transparent; transition:background .18s;
+}
+.type-btn.sel-a::after { background:linear-gradient(90deg,var(--gold),var(--gold-light)); }
+.type-btn.sel-b::after { background:linear-gradient(90deg,var(--rose-deep),var(--rose-mid)); }
+
+.t-check {
+  position:absolute; top:13px; right:13px;
+  width:18px; height:18px; border-radius:50%;
+  border:1.5px solid rgba(200,100,130,0.25);
+  display:flex; align-items:center; justify-content:center;
+  font-size:9px; color:transparent; font-weight:900; transition:all .15s;
+}
+.type-btn.sel-a .t-check { background:var(--gold);       border-color:var(--gold);       color:#fff; }
+.type-btn.sel-b .t-check { background:var(--rose-deep);  border-color:var(--rose-deep);  color:#fff; }
+
+.t-rate {
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:34px; font-weight:900; letter-spacing:-2px; line-height:1;
+  margin-bottom:3px; color:rgba(90,30,42,0.15); transition:color .15s;
+}
+.type-btn.sel-a .t-rate { color:var(--gold); }
+.type-btn.sel-b .t-rate { color:var(--rose-deep); }
+.t-name { font-size:12px; font-weight:700; color:var(--text); margin-bottom:1px; }
+.t-desc { font-size:10px; color:var(--text3); line-height:1.4; font-weight:300; }
+
+/* BUDGET */
+.budget-zone {
+  padding:18px 22px;
+  border-bottom:1px solid rgba(200,80,100,0.08);
+}
+.bz-label {
+  font-size:10px; font-weight:800; letter-spacing:2px; text-transform:uppercase;
+  color:var(--text4); margin-bottom:10px; display:block;
+}
+.input-row {
+  display:flex; align-items:center;
+  background:rgba(253,240,243,0.6);
+  border:1.5px solid rgba(200,100,130,0.28);
+  border-radius:13px; overflow:hidden;
+  margin-bottom:12px; transition:border-color .15s;
+}
+.input-row:focus-within { border-color:var(--rose-deep); }
+.budget-input {
+  flex:1; background:transparent; border:none; outline:none;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:26px; font-weight:900; letter-spacing:-1px; color:var(--text);
+  padding:11px 13px; min-width:0; caret-color:var(--rose-deep);
+}
+.budget-input::placeholder { color:rgba(90,30,42,0.2); font-weight:400; font-size:16px; }
+.input-unit { font-size:13px; font-weight:600; color:var(--text3); padding:0 13px 0 0; white-space:nowrap; }
+
+.quick-btns { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+.qb {
+  background:rgba(255,255,255,0.8); border:1px solid rgba(200,100,130,0.2);
+  border-radius:8px; padding:5px 10px;
+  font-size:11px; font-weight:600; color:var(--text2);
+  cursor:pointer; transition:all .14s; font-family:'Plus Jakarta Sans',sans-serif;
+}
+.qb:hover, .qb.on { background:rgba(253,240,243,0.9); border-color:var(--rose-deep); color:var(--rose-deep); }
+
+.slider-wrap { padding-bottom:4px; }
+input[type=range] {
+  -webkit-appearance:none; width:100%;
+  height:4px; border-radius:4px; outline:none; cursor:pointer;
+  background:rgba(200,100,130,0.2);
+}
+input[type=range].ra {
+  background:linear-gradient(90deg,var(--gold) var(--p,10%),rgba(200,100,130,0.2) var(--p,10%));
+}
+input[type=range].rb {
+  background:linear-gradient(90deg,var(--rose-deep) var(--p,10%),rgba(200,100,130,0.2) var(--p,10%));
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance:none; width:20px; height:20px; border-radius:50%;
+  background:#fff; border:2px solid rgba(200,100,130,0.4);
+  box-shadow:0 1px 8px rgba(200,80,100,0.2); cursor:grab; transition:transform .1s;
+}
+input[type=range]::-webkit-slider-thumb:active { cursor:grabbing; transform:scale(1.12); }
+.slider-ticks { display:flex; justify-content:space-between; margin-top:6px; }
+.stk { font-size:10px; color:var(--text4); }
+
+/* RESULT */
+.result-zone { padding:18px 22px; }
+.result-empty {
+  text-align:center; padding:14px 0;
+  font-size:13px; color:var(--text4); font-weight:300;
+}
+.result-breakdown {
+  display:flex; flex-direction:column; gap:0;
+  margin-bottom:14px; border-radius:12px; overflow:hidden;
+  border:1px solid rgba(200,100,130,0.15);
+}
+.rb-row {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:9px 14px; background:rgba(255,255,255,0.7);
+  border-bottom:1px solid rgba(200,80,100,0.08); font-size:12.5px;
+}
+.rb-row:last-child { border-bottom:none; }
+.rb-lbl { color:var(--text3); font-weight:300; }
+.rb-val { color:var(--text); font-weight:600; font-family:'Plus Jakarta Sans',sans-serif; }
+
+.result-total {
+  border-radius:16px; padding:18px 20px;
+  display:flex; align-items:center; justify-content:space-between;
+  border:2px solid rgba(200,151,58,0.3);
+  background:linear-gradient(135deg,var(--gold-pale),rgba(255,255,255,0.9));
+  transition:all .25s;
+}
+.result-total.ha {
+  border-color:rgba(200,151,58,0.4);
+  background:linear-gradient(135deg,rgba(253,245,224,0.9),rgba(255,255,255,0.9));
+}
+.result-total.hb {
+  border-color:rgba(196,48,96,0.25);
+  background:linear-gradient(135deg,rgba(253,235,240,0.9),rgba(255,255,255,0.9));
+}
+.rt-lbl { font-size:13px; font-weight:500; color:var(--text3); }
+.rt-val {
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:46px; font-weight:900; letter-spacing:-3px; line-height:1;
+  color:rgba(90,30,42,0.15); transition:all .25s;
+}
+.rt-val.va { color:var(--gold); }
+.rt-val.vb { color:var(--rose-deep); }
+.rt-unit { font-size:17px; font-weight:500; letter-spacing:-.3px; }
+
+.rt-note { margin-top:9px; font-size:11px; color:var(--text4); line-height:1.6; }
+.rt-warn {
+  margin-top:9px; font-size:11px;
+  background:rgba(255,248,235,0.8); border:1px solid rgba(200,151,58,0.25);
+  border-radius:8px; padding:8px 12px; color:rgba(150,100,30,0.8); line-height:1.6; display:none;
+}
+.rt-warn.on { display:block; }
+.compare-hint {
+  margin-top:10px; padding:10px 14px; border-radius:10px;
+  background:rgba(253,245,224,0.7); border:1px solid rgba(200,151,58,0.25);
+  font-size:11.5px; color:var(--text2); line-height:1.6; display:none;
+}
+.compare-hint.on { display:block; }
+.compare-hint strong { color:var(--rose-deep); font-weight:700; }
+
+/* CTA */
+.cta { padding:14px 22px 22px; }
+.btn-p {
+  width:100%;
+  background:linear-gradient(110deg,var(--rose-deep),var(--rose),#F4B0C2);
+  color:#fff; border:none; border-radius:980px;
+  padding:15px 22px; font-size:15px; font-weight:700;
+  cursor:pointer; font-family:'Noto Sans KR',sans-serif;
+  transition:all .16s;
+  box-shadow:0 4px 20px rgba(200,60,96,0.30), inset 0 1px 0 rgba(255,255,255,0.2);
+}
+.btn-p:hover { transform:translateY(-1px); box-shadow:0 8px 28px rgba(200,60,96,0.38); filter:brightness(1.04); }
+
+/* FOOTER */
+footer {
+  border-top:1px solid rgba(200,100,130,0.18); padding:22px 0 8px;
+  display:flex; flex-wrap:wrap; justify-content:space-between;
+  align-items:flex-start; gap:12px;
+}
+.fn { font-size:11px; color:var(--text4); line-height:2; }
+.fl {
+  font-family:'Noto Serif KR',serif;
+  font-size:15px; font-weight:700; color:var(--text);
+}
+.fl b { color:var(--rose-deep); font-family:'Plus Jakarta Sans',sans-serif; }
+
+/* FADE */
+.fi { opacity:0; transform:translateY(10px); animation:fu .5s ease forwards; }
+.fi:nth-child(1){animation-delay:.04s}
+.fi:nth-child(2){animation-delay:.10s}
+.fi:nth-child(3){animation-delay:.17s}
+.fi:nth-child(4){animation-delay:.24s}
+.fi:nth-child(5){animation-delay:.31s}
+@keyframes fu { to{opacity:1;transform:translateY(0);} }
+
+/* ── MODAL ── */
+.modal-backdrop {
+  position:fixed; inset:0; z-index:500;
+  background:rgba(90,30,42,0.4);
+  backdrop-filter:blur(8px);
+  display:none; align-items:center; justify-content:center; padding:24px;
+}
+.modal-backdrop.open { display:flex; }
+.modal-box {
+  background:rgba(255,252,250,0.97);
+  border-radius:24px;
+  box-shadow:0 8px 48px rgba(200,60,96,0.20);
+  padding:28px 24px; width:100%; max-width:380px;
+  border:1.5px solid rgba(200,151,58,0.3);
+  position:relative;
+}
+.modal-close {
+  position:absolute; top:14px; right:14px;
+  width:28px; height:28px; border-radius:50%;
+  border:none; background:rgba(253,240,243,0.9);
+  color:var(--text3); font-size:13px; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+}
+.modal-title {
+  font-family:'Noto Serif KR',serif;
+  font-size:16px; font-weight:700; color:var(--text); margin-bottom:4px;
+}
+.modal-sub { font-size:12px; color:var(--text3); margin-bottom:18px; font-weight:300; }
+.modal-field {
+  background:rgba(253,245,224,0.6);
+  border:1px solid rgba(200,151,58,0.3);
+  border-radius:10px; padding:10px 14px; margin-bottom:10px;
+}
+.modal-field-label {
+  font-size:9px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase;
+  color:var(--gold); margin-bottom:4px;
+}
+.modal-field-val {
+  font-size:13px; font-weight:600; color:var(--text); word-break:break-all;
+}
+.modal-body-box {
+  background:rgba(253,240,243,0.5);
+  border:1px solid rgba(200,100,130,0.2);
+  border-radius:10px; padding:12px 14px; margin-bottom:16px;
+  font-size:12px; color:var(--text2); line-height:1.75;
+  white-space:pre-wrap; word-break:keep-all;
+}
+.modal-copy-btn {
+  width:100%;
+  background:linear-gradient(110deg,var(--rose-deep),var(--rose));
+  color:#fff; border:none; border-radius:980px;
+  padding:13px; font-size:14px; font-weight:700;
+  cursor:pointer; font-family:'Noto Sans KR',sans-serif;
+  box-shadow:0 4px 16px rgba(200,60,96,0.28); transition:all .15s;
+}
+.modal-copy-btn:hover { filter:brightness(1.05); transform:translateY(-1px); }
+.modal-copied {
+  text-align:center; font-size:12px; color:var(--rose-deep);
+  margin-top:8px; font-weight:600; display:none;
+}
+
+@media(max-width:440px){
+  .type-btn { padding:16px 12px; }
+  .budget-zone,.result-zone,.cta { padding-left:16px; padding-right:16px; }
+}
+</style>
+</head>
+<body>
+
+<div class="petal-field" id="pf"></div>
+
+<nav>
+  <div class="nav-logo">nap <b>dsp</b></div>
+  <div class="nav-chip">2026 Q2</div>
+</nav>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header-block fi">
+    <div class="hb-kicker">2026년 2분기 프로모션</div>
+    <h1 class="hb-title">봄바람 타고 온,<br><em>설레는 혜택!</em></h1>
+    <div class="hb-date">2026.04.01 — 2026.06.30</div>
+  </div>
+
+  <!-- SUMMARY PILLS -->
+  <div class="summary-pills fi">
+    <div class="sp sp-01">
+      <div class="sp-tag">Event 01</div>
+      <div class="sp-head">☕ 제안만 해도<br>스타벅스 지급</div>
+      <div class="sp-body">제안 건별 아메리카노 지급<br>(비공개 제외)</div>
+    </div>
+    <div class="sp sp-02a">
+      <div class="sp-tag">Event 02 · 기존</div>
+      <div class="sp-head"><b>1%</b> 인센티브</div>
+      <div class="sp-body">500만원↑ 집행 시<br>5만원 단위 적용<br>예) 1,200만→10만원</div>
+    </div>
+    <div class="sp sp-02b">
+      <div class="sp-tag">Event 02 · 신규</div>
+      <div class="sp-head"><b>2%</b> 인센티브</div>
+      <div class="sp-body">25년 2분기~26년 1분기<br>집행 이력 없는 광고주<br>예) 1,200만→20만원</div>
+    </div>
+  </div>
+
+  <!-- EVENT 01 -->
+  <div class="ev-section fi">
+    <div class="ev-label">
+      <div class="ev-label-text">event 1. 제안만 해도 100% 지급</div>
+    </div>
+    <div class="ev-card">
+      <div class="ev-title">제안만 해도 <b>100%</b> 지급<br>스타벅스 쿠폰</div>
+      <div class="ev-sub">nap dsp 제안 건별 스타벅스 아메리카노 기프티트 지급</div>
+      <ul class="ev-list">
+        <li>제안 건별 스타벅스 아메리카노 지급 (대행사, 광고주 비공개 제외)</li>
+        <li>단, '비공개' 광고주의 제안에는 인센티브 지급되지 않음 (반드시 명확한 광고주/대행사 표기 필요)</li>
+        <li>동일 캠페인의 다 상품 제안 건의 경우, 1개의 제안으로 인정</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- EVENT 02 -->
+  <div class="ev-section fi">
+    <div class="ev-label">
+      <div class="ev-label-text">event 2. 집행 완료 시 최대 2% 인센티브 지급</div>
+    </div>
+    <div class="ev-card">
+      <div class="ev-title">집행 완료 시 최대 <b>2%</b><br>인센티브 지급</div>
+      <div class="inc-row">
+        <!-- 1% -->
+        <div class="inc-item">
+          <div class="coin coin-a">
+            <div class="coin-pct">1%</div>
+            <div class="coin-lbl">인센티브</div>
+          </div>
+          <div class="inc-name">기존 집행 광고주<br>캠페인 대상</div>
+          <ul class="inc-desc">
+            <li>500만원 이상 캠페인</li>
+            <li>집행 완료 시 5만원 단위 1% 인센티브 지급</li>
+            <li>예시: 1,200만원 집행 완료 시, 10만원 지급</li>
+          </ul>
+        </div>
+        <!-- 2% -->
+        <div class="inc-item">
+          <div class="coin coin-b">
+            <div class="coin-pct">2%</div>
+            <div class="coin-lbl">인센티브</div>
+          </div>
+          <div class="inc-name">신규 집행 광고주<br>캠페인 대상</div>
+          <ul class="inc-desc">
+            <li>25년 2분기~26년 1분기 내 집행 이력 없는 광고주에 한함</li>
+            <li>500만원 이상 집행 완료 시 5만원 단위 2% 인센티브 지급</li>
+            <li>예시: 1,200만원 집행 완료 시, 20만원 지급</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CALCULATOR -->
+  <div class="calc-card fi">
+    <div class="cc-head">
+      <div class="cc-head-title">🌸 인센티브 계산기</div>
+      <div class="cc-head-sub">광고주 유형 선택 후 예산을 입력하면 즉시 계산됩니다</div>
+    </div>
+
+    <div class="type-row">
+      <button class="type-btn" id="btn-a" onclick="sel('a')">
+        <div class="t-check">✓</div>
+        <div class="t-rate">1%</div>
+        <div class="t-name">기존 광고주</div>
+        <div class="t-desc">집행 이력 있음</div>
+      </button>
+      <button class="type-btn" id="btn-b" onclick="sel('b')">
+        <div class="t-check">✓</div>
+        <div class="t-rate">2%</div>
+        <div class="t-name">신규 광고주</div>
+        <div class="t-desc">25년 2분기~26년 1분기<br>집행 이력 없음</div>
+      </button>
+    </div>
+
+    <div class="budget-zone">
+      <span class="bz-label">집행 예산 <span style="font-size:9px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--text4);">(VAT 별도)</span></span>
+      <div class="input-row">
+        <input class="budget-input" id="bi" type="number" min="0" max="99999" step="100"
+          placeholder="금액 직접 입력" oninput="fromInput()">
+        <span class="input-unit">만원</span>
+      </div>
+      <div class="quick-btns">
+        <button class="qb" onclick="setAmt(500)">500만</button>
+        <button class="qb" onclick="setAmt(1000)">1,000만</button>
+        <button class="qb" onclick="setAmt(1500)">1,500만</button>
+        <button class="qb" onclick="setAmt(2000)">2,000만</button>
+        <button class="qb" onclick="setAmt(3000)">3,000만</button>
+        <button class="qb" onclick="setAmt(5000)">5,000만</button>
+      </div>
+      <div class="slider-wrap">
+        <input type="range" id="sl" min="0" max="5000" step="100" value="0" oninput="fromSlider()">
+        <div class="slider-ticks">
+          <span class="stk">0</span>
+          <span class="stk">1,000만</span>
+          <span class="stk">2,000만</span>
+          <span class="stk">3,000만</span>
+          <span class="stk">5,000만</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="result-zone">
+      <div class="result-empty" id="r-empty">광고주 유형과 예산을 선택하면<br>인센티브가 바로 계산됩니다 🌸</div>
+      <div id="r-content" style="display:none">
+        <div class="result-breakdown">
+          <div class="rb-row"><span class="rb-lbl">집행 예산</span><span class="rb-val" id="rv1">—</span></div>
+          <div class="rb-row"><span class="rb-lbl">인센티브 요율</span><span class="rb-val" id="rv2">—</span></div>
+          <div class="rb-row"><span class="rb-lbl">계산식</span><span class="rb-val" id="rv3" style="font-size:11.5px;text-align:right;max-width:58%">—</span></div>
+        </div>
+        <div class="result-total" id="rtotal">
+          <span class="rt-lbl">예상 인센티브</span>
+          <div class="rt-val" id="rtval">—</div>
+        </div>
+        <div class="rt-note" id="rtnote"></div>
+        <div class="rt-warn" id="rtwarn">500만원 이상 집행 시 인센티브 대상이 됩니다.</div>
+        <div class="compare-hint" id="rchint"></div>
+      </div>
+    </div>
+
+    <div class="cta">
+      <button class="btn-p" onclick="submit()">제안서 요청하기 →</button>
+    </div>
+  </div>
+
+  <footer class="fi">
+    <div class="fn">
+      * 각 지급 대상은 개별 캠페인에 한함<br>
+      * 중간 정산 캠페인 인센티브 제외 · Reach Max 등 추가 서비스 인센티브 제외
+    </div>
+    <div class="fl">nap <b>dsp</b></div>
+  </footer>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="mailModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-title">제안서 요청하기 🌸</div>
+    <div class="modal-sub">아래 내용을 복사해서 이메일로 보내주세요</div>
+    <div class="modal-field">
+      <div class="modal-field-label">수신 이메일</div>
+      <div class="modal-field-val" id="mail-addr">nap_dsp@nasmedia.co.kr</div>
+    </div>
+    <div class="modal-body-box" id="modal-body"></div>
+    <button class="modal-copy-btn" onclick="copyAll()">📋 nap dsp 메일 주소 복사하기</button>
+    <div class="modal-copied" id="copied-msg">✓ 메일 주소가 복사됐어요! 🌸</div>
+  </div>
+</div>
+
+<script>
+/* PETALS */
+(function(){
+  const pf=document.getElementById('pf');
+  const colors=['#F9C0CC','#F5A8BC','#FBDDE4','#F9D4DC','#F8E4C0','#F5D0D8'];
+  for(let i=0;i<48;i++){
+    const el=document.createElement('div'); el.className='p';
+    const sz=4+Math.random()*8;
+    const dur=8+Math.random()*14;
+    el.style.cssText=`
+      left:${Math.random()*100}%;
+      width:${sz}px; height:${sz*1.3}px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-duration:${dur}s;
+      animation-delay:${-Math.random()*dur}s;
+      opacity:0;
+      filter:drop-shadow(0 1px 3px rgba(200,80,100,0.2));
+    `;
+    pf.appendChild(el);
+  }
+})();
+
+let type=null;
+
+function sel(t){
+  type=t;
+  document.getElementById('btn-a').className='type-btn'+(t==='a'?' sel sel-a':'');
+  document.getElementById('btn-b').className='type-btn'+(t==='b'?' sel sel-b':'');
+  document.getElementById('sl').className=t==='b'?'rb':t==='a'?'ra':'';
+  calc();
+}
+function setAmt(v){
+  document.getElementById('bi').value=v;
+  const sl=document.getElementById('sl');
+  sl.value=Math.min(v,5000);
+  sl.style.setProperty('--p',(Math.min(v,5000)/5000*100).toFixed(1)+'%');
+  document.querySelectorAll('.qb').forEach(b=>{
+    b.classList.toggle('on',parseInt(b.textContent.replace(/[^0-9]/g,''))===v);
+  });
+  calc();
+}
+function fromInput(){
+  const v=parseInt(document.getElementById('bi').value)||0;
+  const sl=document.getElementById('sl');
+  sl.value=Math.min(v,5000);
+  sl.style.setProperty('--p',(Math.min(v,5000)/5000*100).toFixed(1)+'%');
+  document.querySelectorAll('.qb').forEach(b=>{
+    b.classList.toggle('on',parseInt(b.textContent.replace(/[^0-9]/g,''))===v);
+  });
+  calc();
+}
+function fromSlider(){
+  const v=parseInt(document.getElementById('sl').value);
+  document.getElementById('bi').value=v||'';
+  document.getElementById('sl').style.setProperty('--p',(v/5000*100).toFixed(1)+'%');
+  document.querySelectorAll('.qb').forEach(b=>{
+    b.classList.toggle('on',parseInt(b.textContent.replace(/[^0-9]/g,''))===v);
+  });
+  calc();
+}
+function getBudget(){ return parseInt(document.getElementById('bi').value)||0; }
+
+function calc(){
+  const v=getBudget();
+  const empty=document.getElementById('r-empty'), content=document.getElementById('r-content');
+  const rv1=document.getElementById('rv1'), rv2=document.getElementById('rv2'),
+        rv3=document.getElementById('rv3'), rtv=document.getElementById('rtval'),
+        rt=document.getElementById('rtotal'), rn=document.getElementById('rtnote'),
+        rw=document.getElementById('rtwarn'), ch=document.getElementById('rchint');
+
+  if(!type||v<=0){ empty.style.display='block'; content.style.display='none'; return; }
+  empty.style.display='none'; content.style.display='block';
+
+  const rate=type==='b'?0.02:0.01;
+  const rl=type==='b'?'2%':'1%';
+  rv1.textContent=v.toLocaleString()+'만원';
+  rv2.textContent=rl;
+
+  if(v<500){
+    rv3.textContent='—'; rtv.innerHTML='해당없음'; rtv.className='rt-val';
+    rt.className='result-total'; rw.classList.add('on'); rn.textContent='';
+    ch.classList.remove('on'); return;
+  }
+  rw.classList.remove('on');
+
+  const raw=v*rate;
+  const inc=Math.floor(raw/5)*5;
+  rv3.textContent=`${v.toLocaleString()} × ${rl} = ${raw.toLocaleString()}만원 → 5만 단위 절사`;
+  rtv.innerHTML=inc.toLocaleString()+'<span class="rt-unit">만원</span>';
+
+  if(type==='a'){
+    rtv.className='rt-val va'; rt.className='result-total ha';
+    rn.textContent='집행 완료 후 지급됩니다. 중간 정산 캠페인은 제외됩니다.';
+    const ni=Math.floor(v*0.02/5)*5;
+    ch.innerHTML=`💡 신규 광고주 기준 적용 시 <strong>${ni.toLocaleString()}만원</strong> 지급 (+${(ni-inc).toLocaleString()}만원)`;
+    ch.classList.add('on');
+  } else {
+    rtv.className='rt-val vb'; rt.className='result-total hb';
+    rn.textContent='25년 2분기 ~ 26년 1분기 nap dsp 집행 이력이 없는 신규 광고주에 한합니다.';
+    ch.innerHTML=`🌸 신규 광고주 혜택 적용 중 · 기존 대비 <strong>+${inc.toLocaleString()}만원</strong> 추가 혜택`;
+    ch.classList.add('on');
+  }
+}
+
+function submit(){
+  const bodyText='광고주명: (필수 기입)\n대행사명: (필수 기입)\n\n위 정보 기입 후 메일 주시면 빠르게 연락 드리겠습니다.';
+  document.getElementById('modal-body').textContent=bodyText;
+  document.getElementById('copied-msg').style.display='none';
+  document.getElementById('mailModal').classList.add('open');
+}
+function closeModal(){ document.getElementById('mailModal').classList.remove('open'); }
+function copyAll(){
+  navigator.clipboard?.writeText('nap_dsp@nasmedia.co.kr').then(()=>{
+    document.getElementById('copied-msg').style.display='block';
+  }).catch(()=>{
+    const el=document.getElementById('mail-addr');
+    const sel=window.getSelection(); const r=document.createRange();
+    r.selectNodeContents(el); sel.removeAllRanges(); sel.addRange(r);
+  });
+}
+document.addEventListener('click',e=>{ if(e.target.id==='mailModal') closeModal(); });
+</script>
+</body>
+</html>
